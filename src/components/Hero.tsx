@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
+import Image from "next/image";
 
 // Custom inline Github icon component to replace missing lucide-react brand icon
 const Github = ({ size = 22, className = "" }: { size?: number; className?: string }) => (
@@ -65,6 +66,18 @@ export default function Hero() {
       >
         <motion.div variants={itemVariants} className="mb-4 inline-block px-4 py-1.5 rounded-full glass-panel text-sm font-medium text-gray-600">
           Available for System Analyst & Developer Roles
+        </motion.div>
+        
+        <motion.div variants={itemVariants} className="mb-8 flex justify-center">
+          <div className="relative w-40 h-40 rounded-full p-1 glass-panel overflow-hidden">
+            <Image 
+              src="/profile.jpg" 
+              alt="Hildane Kevin Nasution" 
+              fill 
+              className="rounded-full object-cover"
+              priority
+            />
+          </div>
         </motion.div>
         
         <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-extrabold text-gray-800 tracking-tight leading-tight mb-6">
