@@ -41,7 +41,6 @@ const Linkedin = ({ size = 22, className = "" }: { size?: number; className?: st
   </svg>
 );
 
-
 export default function Hero() {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -57,19 +56,55 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6 pt-20" id="about">
+    <section className="relative min-h-screen flex items-center justify-center px-6 pt-28 md:pt-20" id="about">
       <motion.div 
-        className="max-w-4xl mx-auto text-center z-10"
+        className="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center z-10"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        <motion.div variants={itemVariants} className="mb-4 inline-block px-4 py-1.5 rounded-full glass-panel text-sm font-medium text-gray-600">
-          Available for System Analyst & Developer Roles
-        </motion.div>
-        
-        <motion.div variants={itemVariants} className="mb-8 flex justify-center">
-          <div className="relative w-40 h-40 rounded-full p-1 glass-panel overflow-hidden">
+        {/* Left Column: Intro & Headline */}
+        <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-6">
+          <motion.div variants={itemVariants} className="inline-block px-4 py-1.5 rounded-full glass-panel text-sm font-medium text-gray-600">
+            Available for System Analyst & Developer Roles
+          </motion.div>
+          
+          <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-800 tracking-tight leading-tight">
+            Hildane Kevin Nasution. <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-indigo-600">
+              Architecting Systems.
+            </span>
+          </motion.h1>
+
+          <motion.p variants={itemVariants} className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl">
+            Information Systems specialist with a 3.75 GPA. Bridging the gap between robust software architecture and comprehensive business process mapping. I design, document, and build scalable solutions.
+          </motion.p>
+
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-4 pt-4">
+            <a href="#case-studies" className="px-8 py-4 bg-gray-900 text-white rounded-full font-medium flex items-center gap-2 hover:bg-gray-800 transition-all shadow-lg shadow-gray-900/20">
+              Explore Case Studies <ArrowRight size={18} />
+            </a>
+            
+            <div className="flex items-center gap-4 glass-panel px-6 py-3 rounded-full">
+              <a href="https://github.com/SXXXXXXXXXXL/" target="_blank" rel="noreferrer" className="text-gray-600 hover:text-gray-900 transition-colors">
+                <Github size={22} />
+              </a>
+              <a href="https://www.linkedin.com/in/hildane-kevin-nasution-6b57042a4/" target="_blank" rel="noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors">
+                <Linkedin size={22} />
+              </a>
+              <a href="mailto:hildanekevin16@gmail.com" className="text-gray-600 hover:text-red-500 transition-colors">
+                <Mail size={22} />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Right Column: Over-sized Profile Photo */}
+        <motion.div 
+          variants={itemVariants} 
+          className="flex justify-center items-center"
+        >
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[350px] md:h-[350px] lg:w-[400px] lg:h-[400px] rounded-full p-2 glass-panel overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300">
             <Image 
               src="/profile.jpg" 
               alt="Hildane Kevin Nasution" 
@@ -77,35 +112,6 @@ export default function Hero() {
               className="rounded-full object-cover"
               priority
             />
-          </div>
-        </motion.div>
-        
-        <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-extrabold text-gray-800 tracking-tight leading-tight mb-6">
-          Hildane Kevin Nasution. <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-indigo-600">
-            Architecting Systems.
-          </span>
-        </motion.h1>
-
-        <motion.p variants={itemVariants} className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-          Information Systems specialist with a 3.75 GPA. Bridging the gap between robust software architecture and comprehensive business process mapping. I design, document, and build scalable solutions.
-        </motion.p>
-
-        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#case-studies" className="px-8 py-4 bg-gray-900 text-white rounded-full font-medium flex items-center gap-2 hover:bg-gray-800 transition-all shadow-lg shadow-gray-900/20">
-            Explore Case Studies <ArrowRight size={18} />
-          </a>
-          
-          <div className="flex items-center gap-4 mt-4 sm:mt-0 glass-panel px-6 py-3 rounded-full">
-            <a href="https://github.com/SXXXXXXXXXXL/" target="_blank" rel="noreferrer" className="text-gray-600 hover:text-gray-900 transition-colors">
-              <Github size={22} />
-            </a>
-            <a href="https://www.linkedin.com/in/hildane-kevin-nasution-6b57042a4/" target="_blank" rel="noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors">
-              <Linkedin size={22} />
-            </a>
-            <a href="mailto:hildanekevin16@gmail.com" className="text-gray-600 hover:text-red-500 transition-colors">
-              <Mail size={22} />
-            </a>
           </div>
         </motion.div>
       </motion.div>
