@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  
+  --color-pastel-cyan: #e0f7fa;
+  --color-pastel-magenta: #fce4ec;
+  --color-pastel-yellow: #fffde7;
+}
+
+/* Glassmorphism panel utility */
+@utility glass-panel {
+  @apply bg-white/40 backdrop-blur-lg border border-white/20 shadow-xl;
+}
+
+/* Apply gradient background and default typography to body */
+body {
+  @apply bg-gradient-to-br from-slate-50 to-gray-100 text-gray-800 min-h-screen font-sans;
+}
